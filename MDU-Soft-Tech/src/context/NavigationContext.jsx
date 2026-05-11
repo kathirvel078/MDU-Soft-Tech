@@ -96,3 +96,6 @@ export function useNavigation() {
   if (!ctx) throw new Error('useNavigation must be used within NavigationProvider');
   return ctx;
 }
+
+
+//reusable logic for smooth scrolling, hash sync, and tracking visible section.

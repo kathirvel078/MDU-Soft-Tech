@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Send, Mail, Phone, MapPin, CheckCircle } from 'lucide-react';
 
 const contactInfo = [
-  { icon: Mail, label: 'Email', value: 'kathirvelvlr108@gmail.com' },
+  { icon: Mail, label: 'Email', value: 'mdusofttech@gmail.com' },
   { icon: Phone, label: 'Phone', value: '+91 809839696' },
   { icon: MapPin, label: 'Location', value: 'India, Madurai' },
 ];
@@ -20,14 +20,45 @@ export default function Contact() {
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 1200);
-  };
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setLoading(true);
+
+  try {
+    const templateParams = {
+      from_name: form.name,
+      from_email: form.email,
+      company: form.company,
+      budget: form.budget,
+      message: form.message,
+    };
+
+    await emailjs.send(
+      import.meta.env.VITE_EMAIL_SERVICE_ID,
+      import.meta.env.VITE_EMAIL_TEMPLATE_ID,
+      templateParams,
+      import.meta.env.VITE_EMAIL_PUBLIC_KEY
+    );
+
+    setLoading(false);
+    setSubmitted(true);
+
+    setForm({
+      name: '',
+      email: '',
+      company: '',
+      budget: '',
+      message: '',
+    });
+  } catch (error) {
+    console.log(error);
+
+    setLoading(false);
+
+    alert('Failed to send message');
+  }
+};
 
   return (
     <section id="contact" className="relative py-28 md:py-32 bg-[#050814] overflow-hidden">

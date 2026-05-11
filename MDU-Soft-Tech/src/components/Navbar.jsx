@@ -195,3 +195,5 @@ export default function Navbar() {
     </>
   );
 }
+
+//the visual menu that uses that logic to provide a polished, user‑friendly navigation experience.
