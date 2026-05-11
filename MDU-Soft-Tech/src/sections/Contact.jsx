@@ -1,0 +1,251 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Send, Mail, Phone, MapPin, CheckCircle } from 'lucide-react';
+
+const contactInfo = [
+  { icon: Mail, label: 'Email', value: 'kathirvelvlr108@gmail.com' },
+  { icon: Phone, label: 'Phone', value: '+91 809839696' },
+  { icon: MapPin, label: 'Location', value: 'India, Madurai' },
+];
+
+const budgetOptions = ['< $10k', '$10k–$50k', '$50k–$150k', '$150k+', 'Not sure yet'];
+
+const inputClass =
+  'w-full px-4 py-3 text-sm rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400/40 transition-all bg-white/[0.04] border border-white/[0.08]';
+
+export default function Contact() {
+  const [form, setForm] = useState({ name: '', email: '', company: '', budget: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setSubmitted(true);
+    }, 1200);
+  };
+
+  return (
+    <section id="contact" className="relative py-28 md:py-32 bg-[#050814] overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-[#030712] opacity-90" />
+      <div className="pointer-events-none absolute top-1/2 right-0 h-[480px] w-[480px] translate-x-1/3 -translate-y-1/2 rounded-full bg-sky-500/10 blur-[130px]" />
+
+      <div className="section-container relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.65 }}
+          className="text-center max-w-2xl mx-auto mb-16"
+        >
+          <p className="section-label justify-center">Get in touch</p>
+          <h2 className="section-title mb-4">
+            Start your next <span className="text-slate-500">chapter.</span>
+          </h2>
+          <p className="section-subtitle text-center mx-auto">
+            Tell us about your vision. We&apos;ll get back to you within one business day.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-2 flex flex-col justify-between"
+          >
+            <div>
+              <h3 className="text-xl font-semibold text-white mb-2 tracking-tight">Let&apos;s talk</h3>
+              <p className="text-sm text-slate-400 leading-relaxed mb-8">
+                Whether you have a fully scoped project or just an idea — we&apos;d love to hear it. Our team is here
+                to help.
+              </p>
+
+              <div className="space-y-5">
+                {contactInfo.map(({ icon: Icon, label, value }) => (
+                  <div key={label} className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] flex items-center justify-center shadow-glow flex-shrink-0">
+                      <Icon size={15} className="text-sky-400" strokeWidth={1.8} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-slate-500">
+                        {label}
+                      </p>
+                      <p className="text-sm font-medium text-white">{value}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-10 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-md">
+              <p className="text-sm text-slate-300 leading-relaxed italic mb-4">
+                &quot;MDU Soft Tech delivered our platform 2 weeks ahead of schedule. The quality of code and design
+                exceeded every expectation.&quot;
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400/40 to-violet-500/40 border border-white/10" />
+                <div>
+                  <p className="text-xs font-semibold text-white">Your information is secure and never shared.</p>
+                  <p className="text-[11px] text-slate-400">Trusted by founders & teams building the future.</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55, delay: 0.06 }}
+            className="lg:col-span-3"
+          >
+            <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-xl shadow-[0_40px_100px_-60px_rgba(56,189,248,0.25)]">
+              {submitted ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex flex-col items-center justify-center h-full py-12 text-center gap-4"
+                >
+                  <div className="w-14 h-14 rounded-full border border-emerald-400/30 bg-emerald-500/10 flex items-center justify-center mb-2">
+                    <CheckCircle size={26} className="text-emerald-400" strokeWidth={1.8} />
+                  </div>
+                  <h4 className="text-xl font-semibold text-white">Message sent!</h4>
+                  <p className="text-sm text-slate-400 max-w-xs">
+                    Thanks for reaching out. We&apos;ll be in touch within one business day.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setForm({ name: '', email: '', company: '', budget: '', message: '' });
+                    }}
+                    className="mt-2 text-sm font-medium text-slate-400 hover:text-white transition-colors"
+                  >
+                    Send another →
+                  </button>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">
+                        Full name *
+                      </label>
+                      <input
+                        type="text"
+                        name="name"
+                        required
+                        value={form.name}
+                        onChange={handleChange}
+                        placeholder="Your Name"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">
+                        Work email *
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        value={form.email}
+                        onChange={handleChange}
+                        placeholder="abc@company.com"
+                        className={inputClass}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">Company</label>
+                    <input
+                      type="text"
+                      name="company"
+                      value={form.company}
+                      onChange={handleChange}
+                      placeholder="Company Name Optional"
+                      className={inputClass}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-slate-500 tracking-wide mb-2 block">
+                      Budget range
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {budgetOptions.map((opt) => (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setForm({ ...form, budget: opt })}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                            form.budget === opt
+                              ? 'bg-gradient-to-r from-sky-500 to-cyan-400 text-[#030712] border-transparent shadow-glow'
+                              : 'bg-white/[0.04] text-slate-300 border-white/[0.08] hover:border-sky-400/35'
+                          }`}
+                        >
+                          {opt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">
+                      Tell us about your project *
+                    </label>
+                    <textarea
+                      name="message"
+                      required
+                      rows={4}
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="Describe your project, goals, and timeline..."
+                      className={`${inputClass} resize-none`}
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="btn-primary w-full py-3.5 text-sm disabled:opacity-60 disabled:cursor-not-allowed justify-center"
+                  >
+                    {loading ? (
+                      <span className="flex items-center justify-center gap-2">
+                        <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 100 16v-4l-3 3 3 3v-4a8 8 0 01-8-8z"
+                          />
+                        </svg>
+                        Sending…
+                      </span>
+                    ) : (
+                      <span className="flex items-center justify-center gap-2">
+                        Send message
+                        <Send size={14} strokeWidth={2} />
+                      </span>
+                    )}
+                  </button>
+
+                  <p className="text-[11px] text-slate-500 text-center">
+                    We typically respond within 24 hours. No spam, ever.
+                  </p>
+                </form>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

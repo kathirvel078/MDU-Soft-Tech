@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+html,
+body,
+#root {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-[#030712] text-slate-100 antialiased overflow-x-hidden;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+}
+
+  html.custom-cursor-on,
+  html.custom-cursor-on body {
+    cursor: none;
+  }
+
+  html.custom-cursor-on a,
+  html.custom-cursor-on button,
+  html.custom-cursor-on input,
+  html.custom-cursor-on textarea,
+  html.custom-cursor-on select,
+  html.custom-cursor-on label {
+    cursor: none;
+  }
+
+  * {
+    @apply border-slate-800/80;
+  }
+
+  ::selection {
+    @apply bg-sky-500/30 text-white;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-slate-500 mb-5;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.08];
+  }
+
+  .section-subtitle {
+    @apply text-lg text-slate-400 leading-relaxed max-w-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-[#030712] rounded-full transition-all duration-300 shadow-glow;
+    background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 45%, #a78bfa 100%);
+    background-size: 140% 140%;
+  }
+
+  .btn-primary:hover {
+    @apply shadow-[0_0_32px_rgba(56,189,248,0.35)] -translate-y-0.5;
+    filter: brightness(1.06);
+  }
+
+  .btn-primary:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-slate-100 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-xl hover:bg-white/[0.08] hover:border-sky-400/25 active:scale-[0.98] transition-all duration-300;
+  }
+
+  .card-glass {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl shadow-apple;
+  }
+
+  .glass-nav {
+    @apply bg-[#030712]/75 backdrop-blur-2xl border-b border-white/[0.06] shadow-nav;
+  }
+
+  .section-glow-line {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(56, 189, 248, 0.35),
+      rgba(167, 139, 250, 0.35),
+      transparent
+    );
+    opacity: 0.85;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-br from-white via-slate-100 to-slate-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-ai {
+    background: linear-gradient(135deg, #e2e8f0 0%, #38bdf8 38%, #a78bfa 72%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .noise-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.45);
+}
+
+section {
+  position: relative;
+}
