@@ -7,7 +7,7 @@ import Contact from '../sections/Contact';
 
 const Home = () => {
   return (
-    <div className="w-full bg-[#030712]">
+    <div className="w-full bg-gradient-to-b from-white to-slate-50">
       <Hero />
       <Services />
       <Projects />

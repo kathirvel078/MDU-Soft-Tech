@@ -1,84 +1,106 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Send, Mail, Phone, MapPin, CheckCircle } from 'lucide-react';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
+import { Send, Mail, Phone, MapPin, CheckCircle } from "lucide-react";
 
 const contactInfo = [
-  { icon: Mail, label: 'Email', value: 'mdusofttech@gmail.com' },
-  { icon: Phone, label: 'Phone', value: '+91 809839696' },
-  { icon: MapPin, label: 'Location', value: 'India, Madurai' },
+  { icon: Mail, label: "Email", value: "mdusofttech@gmail.com" },
+  { icon: Phone, label: "Phone", value: "+91 809839696" },
+  { icon: MapPin, label: "Location", value: "India, Tamil Nadu, Madurai" },
 ];
 
-const budgetOptions = ['< $10k', '$10k–$50k', '$50k–$150k', '$150k+', 'Not sure yet'];
+// const budgetOptions = [
+//   '< $10k',
+//   '$10k–$50k',
+//   '$50k–$150k',
+//   '$150k+',
+//   'Not sure yet',
+// ];
 
 const inputClass =
-  'w-full px-4 py-3 text-sm rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400/40 transition-all bg-white/[0.04] border border-white/[0.08]';
+  "w-full px-4 py-3 text-sm rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400/40 transition-all bg-white border border-slate-200 shadow-sm";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', company: '', budget: '', message: '' });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    message: "",
+  });
+
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
- const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  setLoading(true);
+    setLoading(true);
 
-  try {
-    const templateParams = {
-      from_name: form.name,
-      from_email: form.email,
-      company: form.company,
-      budget: form.budget,
-      message: form.message,
-    };
+    try {
+      const templateParams = {
+        from_name: form.name,
+        from_email: form.email,
+        company: form.company,
+        // budget: form.budget,
+        message: form.message,
+      };
 
-    await emailjs.send(
-      import.meta.env.VITE_EMAIL_SERVICE_ID,
-      import.meta.env.VITE_EMAIL_TEMPLATE_ID,
-      templateParams,
-      import.meta.env.VITE_EMAIL_PUBLIC_KEY
-    );
+      await emailjs.send(
+        import.meta.env.VITE_EMAIL_SERVICE_ID,
+        import.meta.env.VITE_EMAIL_TEMPLATE_ID,
+        templateParams,
+        import.meta.env.VITE_EMAIL_PUBLIC_KEY,
+      );
 
-    setLoading(false);
-    setSubmitted(true);
+      setLoading(false);
+      setSubmitted(true);
 
-    setForm({
-      name: '',
-      email: '',
-      company: '',
-      budget: '',
-      message: '',
-    });
-  } catch (error) {
-    console.log(error);
+      setForm({
+        name: "",
+        email: "",
+        company: "",
+        message: "",
+      });
+    } catch (error) {
+      console.log(error);
 
-    setLoading(false);
+      setLoading(false);
 
-    alert('Failed to send message');
-  }
-};
+      alert("Failed to send message");
+    }
+  };
 
   return (
-    <section id="contact" className="relative py-28 md:py-32 bg-[#050814] overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-[#030712] opacity-90" />
-      <div className="pointer-events-none absolute top-1/2 right-0 h-[480px] w-[480px] translate-x-1/3 -translate-y-1/2 rounded-full bg-sky-500/10 blur-[130px]" />
+    <section
+      id="contact"
+      className="relative py-16 md:py-20 bg-gradient-to-b from-white via-slate-50 to-[#f8fbff] overflow-hidden"
+    >
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.08),transparent_40%)]" />
+
+      <div className="pointer-events-none absolute top-1/2 right-0 h-[480px] w-[480px] translate-x-1/3 -translate-y-1/2 rounded-full bg-blue-400/10 blur-[130px]" />
 
       <div className="section-container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.65 }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          className="text-center max-w-2xl mx-auto mb-10"
         >
           <p className="section-label justify-center">Get in touch</p>
+
           <h2 className="section-title mb-4">
-            Start your next <span className="text-slate-500">chapter.</span>
+            Start your next <span className="text-slate-400">chapter.</span>
           </h2>
+
           <p className="section-subtitle text-center mx-auto">
-            Tell us about your vision. We&apos;ll get back to you within one business day.
+            Tell us about your vision. We&apos;ll get back to you within one
+            business day.
           </p>
         </motion.div>
 
@@ -86,44 +108,63 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
+            viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55 }}
             className="lg:col-span-2 flex flex-col justify-between"
           >
             <div>
-              <h3 className="text-xl font-semibold text-white mb-2 tracking-tight">Let&apos;s talk</h3>
-              <p className="text-sm text-slate-400 leading-relaxed mb-8">
-                Whether you have a fully scoped project or just an idea — we&apos;d love to hear it. Our team is here
-                to help.
+              <h3 className="text-xl font-semibold text-slate-900 mb-2 tracking-tight">
+                Let&apos;s talk
+              </h3>
+
+              <p className="text-sm text-slate-600 leading-relaxed mb-8">
+                Whether you have a fully scoped project or just an idea —
+                we&apos;d love to hear it. Our team is here to help.
               </p>
 
               <div className="space-y-5">
                 {contactInfo.map(({ icon: Icon, label, value }) => (
                   <div key={label} className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] flex items-center justify-center shadow-glow flex-shrink-0">
-                      <Icon size={15} className="text-sky-400" strokeWidth={1.8} />
+                    <div className="w-10 h-10 rounded-xl border border-slate-200 bg-white flex items-center justify-center shadow-sm flex-shrink-0">
+                      <Icon
+                        size={15}
+                        className="text-blue-600"
+                        strokeWidth={1.8}
+                      />
                     </div>
+
                     <div>
                       <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-slate-500">
                         {label}
                       </p>
-                      <p className="text-sm font-medium text-white">{value}</p>
+
+                      <p className="text-sm font-medium text-slate-900">
+                        {value}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-10 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-md">
-              <p className="text-sm text-slate-300 leading-relaxed italic mb-4">
-                &quot;MDU Soft Tech delivered our platform 2 weeks ahead of schedule. The quality of code and design
-                exceeded every expectation.&quot;
+            <div className="mt-10 rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+              <p className="text-sm text-slate-600 leading-relaxed italic mb-4">
+                &quot;MDU Soft Tech delivered our platform 2 weeks ahead of
+                schedule. The quality of code and design exceeded every
+                expectation.&quot;
               </p>
+
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400/40 to-violet-500/40 border border-white/10" />
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-200 to-cyan-200 border border-slate-200" />
+
                 <div>
-                  <p className="text-xs font-semibold text-white">Your information is secure and never shared.</p>
-                  <p className="text-[11px] text-slate-400">Trusted by founders & teams building the future.</p>
+                  <p className="text-xs font-semibold text-slate-900">
+                    Your information is secure and never shared.
+                  </p>
+
+                  <p className="text-[11px] text-slate-500">
+                    Trusted by founders & teams building the future.
+                  </p>
                 </div>
               </div>
             </div>
@@ -132,31 +173,47 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: 18 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
+            viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55, delay: 0.06 }}
             className="lg:col-span-3"
           >
-            <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-xl shadow-[0_40px_100px_-60px_rgba(56,189,248,0.25)]">
+            <div className="rounded-3xl border border-slate-200 bg-white/80 p-8 backdrop-blur-2xl shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex flex-col items-center justify-center h-full py-12 text-center gap-4"
                 >
-                  <div className="w-14 h-14 rounded-full border border-emerald-400/30 bg-emerald-500/10 flex items-center justify-center mb-2">
-                    <CheckCircle size={26} className="text-emerald-400" strokeWidth={1.8} />
+                  <div className="w-14 h-14 rounded-full border border-emerald-200 bg-emerald-50 flex items-center justify-center mb-2">
+                    <CheckCircle
+                      size={26}
+                      className="text-emerald-500"
+                      strokeWidth={1.8}
+                    />
                   </div>
-                  <h4 className="text-xl font-semibold text-white">Message sent!</h4>
-                  <p className="text-sm text-slate-400 max-w-xs">
-                    Thanks for reaching out. We&apos;ll be in touch within one business day.
+
+                  <h4 className="text-xl font-semibold text-slate-900">
+                    Message sent!
+                  </h4>
+
+                  <p className="text-sm text-slate-500 max-w-xs">
+                    Thanks for reaching out. We&apos;ll be in touch within one
+                    business day.
                   </p>
+
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
-                      setForm({ name: '', email: '', company: '', budget: '', message: '' });
+
+                      setForm({
+                        name: "",
+                        email: "",
+                        company: "",
+                        message: "",
+                      });
                     }}
-                    className="mt-2 text-sm font-medium text-slate-400 hover:text-white transition-colors"
+                    className="mt-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors"
                   >
                     Send another →
                   </button>
@@ -168,6 +225,7 @@ export default function Contact() {
                       <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">
                         Full name *
                       </label>
+
                       <input
                         type="text"
                         name="name"
@@ -178,10 +236,12 @@ export default function Contact() {
                         className={inputClass}
                       />
                     </div>
+
                     <div>
                       <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">
                         Work email *
                       </label>
+
                       <input
                         type="email"
                         name="email"
@@ -195,7 +255,10 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">Company</label>
+                    <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">
+                      Company
+                    </label>
+
                     <input
                       type="text"
                       name="company"
@@ -205,33 +268,51 @@ export default function Contact() {
                       className={inputClass}
                     />
                   </div>
-
+                  {/* 
                   <div>
                     <label className="text-xs font-semibold text-slate-500 tracking-wide mb-2 block">
                       Budget range
                     </label>
+
                     <div className="flex flex-wrap gap-2">
                       {budgetOptions.map((opt) => (
                         <button
                           key={opt}
                           type="button"
-                          onClick={() => setForm({ ...form, budget: opt })}
+                          onClick={() =>
+                            setForm({ ...form, budget: opt })
+                          }
                           className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
                             form.budget === opt
-                              ? 'bg-gradient-to-r from-sky-500 to-cyan-400 text-[#030712] border-transparent shadow-glow'
-                              : 'bg-white/[0.04] text-slate-300 border-white/[0.08] hover:border-sky-400/35'
+                              ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white border-transparent shadow-[0_8px_24px_rgba(59,130,246,0.22)]'
+                              : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'
                           }`}
                         >
                           {opt}
                         </button>
                       ))}
                     </div>
+                  </div> */}
+
+                  <div>
+                    <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">
+                      Phone (optional)
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="Your Mobile Number "
+                      className={inputClass}
+                    />
                   </div>
 
                   <div>
                     <label className="text-xs font-semibold text-slate-500 tracking-wide mb-1.5 block">
                       Tell us about your project *
                     </label>
+
                     <textarea
                       name="message"
                       required
@@ -250,8 +331,20 @@ export default function Contact() {
                   >
                     {loading ? (
                       <span className="flex items-center justify-center gap-2">
-                        <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <svg
+                          className="animate-spin h-4 w-4"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                        >
+                          <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                          />
+
                           <path
                             className="opacity-75"
                             fill="currentColor"
